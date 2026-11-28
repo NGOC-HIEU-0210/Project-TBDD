@@ -33,6 +33,16 @@ android {
     }
 }
 
+val layoutFeatures = listOf("transaction")
+
+androidComponents {
+    onVariants { variant ->
+        layoutFeatures.forEach { feature ->
+            variant.sources.res?.addStaticSourceDirectory("src/main/res/layouts/$feature")
+        }
+    }
+}
+
 dependencies {
     implementation(libs.activity.ktx)
     implementation(libs.appcompat)
