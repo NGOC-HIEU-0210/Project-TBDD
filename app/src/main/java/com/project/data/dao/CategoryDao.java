@@ -24,4 +24,7 @@ public interface CategoryDao {
 
     @Delete
     void delete(Category category);
+
+    @Query("SELECT COUNT(*) FROM transactions WHERE categoryId = :categoryId AND type = :type")
+    int countTransactionsByType(long categoryId, String type);
 }

@@ -13,10 +13,6 @@
         android:theme="@style/Theme.Project">
         <activity
             android:name=".activity.MainActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".activity.transaction.TransactionActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -25,10 +21,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity
-            android:name=".activity.Category.CategoryActivity"
-            android:exported="true"
-            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

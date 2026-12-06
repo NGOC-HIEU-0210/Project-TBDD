@@ -33,8 +33,8 @@ android {
     }
 }
 
-val layoutFeatures = listOf("transaction")
 
+val layoutFeatures = listOf("transaction", "category")
 androidComponents {
     onVariants { variant ->
         layoutFeatures.forEach { feature ->

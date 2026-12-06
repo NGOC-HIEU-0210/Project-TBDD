@@ -73,4 +73,8 @@ public class CategoryExtrasStore {
         }
         return activeCategoryName;
     }
+
+    public boolean hasCategoryType(long categoryId) {
+        return prefs.contains(KEY_TYPE_PREFIX + categoryId);
+    }
 }
