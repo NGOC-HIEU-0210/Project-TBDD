@@ -1,95 +1,86 @@
 package com.project.adapter;
 
-import android.graphics.Color;
-import android.graphics.drawable.GradientDrawable;
+import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.material.button.MaterialButton;
 import com.project.R;
-import com.project.data.model.Category;
+import com.project.data.model.CategoryItem;
 
+import java.util.ArrayList;
 import java.util.List;
 
-public class CategoryAdapter extends RecyclerView.Adapter<CategoryAdapter.CategoryViewHolder> {
+public class CategoryAdapter extends RecyclerView.Adapter<CategoryAdapter.ViewHolder> {
 
-    public interface OnCategoryActionListener {
-        void onEdit(Category category, String typeLabel);
-        void onDelete(Category category, String typeLabel);
+    public interface Listener {
+        void onEdit(CategoryItem item);
+
+        void onDelete(CategoryItem item);
     }
 
-    public interface TypeResolver {
-        String resolveType(Category category); // Trả về "Chi" hoặc "Thu"
-    }
+    private final List<CategoryItem> items = new ArrayList<>();
+    private final Listener listener;
 
-    private List<Category> items;
-    private final TypeResolver typeResolver;
-    private final OnCategoryActionListener listener;
-
-    public CategoryAdapter(List<Category> items, TypeResolver typeResolver, OnCategoryActionListener listener) {
-        this.items = items;
-        this.typeResolver = typeResolver;
+    public CategoryAdapter(Listener listener) {
         this.listener = listener;
     }
 
-    public void setItems(List<Category> newItems) {
-        this.items = newItems;
+    public void submit(List<CategoryItem> newItems) {
+        items.clear();
+        if (newItems != null) items.addAll(newItems);
         notifyDataSetChanged();
     }
 
     @NonNull
     @Override
-    public CategoryViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext())
+    public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View v = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.item_category, parent, false);
-        return new CategoryViewHolder(view);
+        return new ViewHolder(v);
     }
 
     @Override
-    public void onBindViewHolder(@NonNull CategoryViewHolder holder, int position) {
-        Category category = items.get(position);
-        String typeLabel = typeResolver.resolveType(category);
+    public void onBindViewHolder(@NonNull ViewHolder h, int position) {
+        CategoryItem item = items.get(position);
+        Context ctx = h.itemView.getContext();
 
-        holder.tvName.setText(category.name);
-        holder.tvType.setText(typeLabel);
+        h.tvName.setText(item.category.name);
 
-        GradientDrawable badgeBg = new GradientDrawable();
-        badgeBg.setShape(GradientDrawable.RECTANGLE);
-        badgeBg.setCornerRadius(24f);
+        h.tvBadge.setText(item.income ? "Thu" : "Chi");
+        h.tvBadge.setBackgroundResource(item.income ? R.drawable.bg_badge_thu : R.drawable.bg_badge_chi);
+        h.tvBadge.setTextColor(ContextCompat.getColor(ctx, item.income ? R.color.app_green : R.color.app_red));
 
-        if ("Thu".equalsIgnoreCase(typeLabel)) {
-            badgeBg.setColor(Color.parseColor("#DCFCE7"));
-            holder.tvType.setTextColor(Color.parseColor("#16A34A"));
-        } else {
-            badgeBg.setColor(Color.parseColor("#FEE2E2"));
-            holder.tvType.setTextColor(Color.parseColor("#EF4444"));
-        }
-        holder.tvType.setBackground(badgeBg);
+        h.divider.setVisibility(position == items.size() - 1 ? View.GONE : View.VISIBLE);
 
-        holder.btnEdit.setOnClickListener(v -> listener.onEdit(category, typeLabel));
-        holder.btnDelete.setOnClickListener(v -> listener.onDelete(category, typeLabel));
+        h.btnEdit.setOnClickListener(v -> listener.onEdit(item));
+        h.btnDelete.setOnClickListener(v -> listener.onDelete(item));
     }
 
     @Override
     public int getItemCount() {
-        return items == null ? 0 : items.size();
+        return items.size();
     }
 
-    static class CategoryViewHolder extends RecyclerView.ViewHolder {
-        TextView tvName, tvType;
-        MaterialButton btnEdit, btnDelete;
+    static class ViewHolder extends RecyclerView.ViewHolder {
+        final TextView tvName;
+        final TextView tvBadge;
+        final TextView btnEdit;
+        final TextView btnDelete;
+        final View divider;
 
-        CategoryViewHolder(@NonNull View itemView) {
+        ViewHolder(@NonNull View itemView) {
             super(itemView);
-            tvName = itemView.findViewById(R.id.tvCategoryName);
-            tvType = itemView.findViewById(R.id.tvCategoryType);
-            btnEdit = itemView.findViewById(R.id.btnEditCategory);
-            btnDelete = itemView.findViewById(R.id.btnDeleteCategory);
+            tvName = itemView.findViewById(R.id.tvName);
+            tvBadge = itemView.findViewById(R.id.tvBadge);
+            btnEdit = itemView.findViewById(R.id.btnEdit);
+            btnDelete = itemView.findViewById(R.id.btnDelete);
+            divider = itemView.findViewById(R.id.divider);
         }
     }
 }
