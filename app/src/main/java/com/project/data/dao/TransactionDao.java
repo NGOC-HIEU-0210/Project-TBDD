@@ -6,6 +6,7 @@ import androidx.room.Query;
 import androidx.room.Update;
 
 import com.project.data.model.Category;
+import com.project.data.model.CategoryExpense;
 import com.project.data.model.PaymentSource;
 import com.project.data.model.Transaction;
 import com.project.data.model.TransactionItem;
@@ -67,4 +68,26 @@ public interface TransactionDao {
 
     @Query("SELECT balance FROM payment_sources WHERE id = :sourceId")
     Long getBalance(long sourceId);
+
+    //  Thống kê: tổng chi theo từng danh mục trong khoảng thời gian (cao xuống thấp)
+    @Query("SELECT t.categoryId AS categoryId, c.name AS categoryName, SUM(t.amount) AS total "
+            + "FROM transactions t "
+            + "INNER JOIN payment_sources p ON p.id = t.paymentSourceId "
+            + "LEFT JOIN categories c ON c.id = t.categoryId "
+            + "WHERE p.userId = :userId AND t.type = :type "
+            + "AND t.date BETWEEN :fromMillis AND :toMillis "
+            + "GROUP BY t.categoryId, c.name "
+            + "ORDER BY total DESC")
+    List<CategoryExpense> sumByCategory(long userId, String type, long fromMillis, long toMillis);
+
+    // Ngày của giao dịch đầu tiên / cuối cùng (để biết có thể xem thống kê những năm nào)
+    @Query("SELECT MIN(t.date) FROM transactions t "
+            + "INNER JOIN payment_sources p ON p.id = t.paymentSourceId "
+            + "WHERE p.userId = :userId AND t.type = :type")
+    Long getFirstDate(long userId, String type);
+
+    @Query("SELECT MAX(t.date) FROM transactions t "
+            + "INNER JOIN payment_sources p ON p.id = t.paymentSourceId "
+            + "WHERE p.userId = :userId AND t.type = :type")
+    Long getLastDate(long userId, String type);
 }
