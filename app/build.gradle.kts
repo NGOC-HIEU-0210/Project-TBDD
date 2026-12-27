@@ -1,3 +1,4 @@
+
 plugins {
     alias(libs.plugins.android.application)
 }
@@ -34,7 +35,7 @@ android {
 }
 
 
-val layoutFeatures = listOf("transaction", "category")
+val layoutFeatures = listOf("transaction", "category", "users")
 androidComponents {
     onVariants { variant ->
         layoutFeatures.forEach { feature ->

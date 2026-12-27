@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_source">Thêm nguồn tiền</string>
+    <string name="save_source">Lưu nguồn tiền</string>
+    <string name="change_account_password">Đổi mật khẩu</string>
+    <string name="save_account_password">Lưu mật khẩu</string>
+</resources>

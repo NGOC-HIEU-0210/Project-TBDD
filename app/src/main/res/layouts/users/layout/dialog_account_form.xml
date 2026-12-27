@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="18dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="18dp"
+            android:paddingBottom="18dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="-12dp"
+                android:layout_marginBottom="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvFormTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/add_source"
+                    android:textColor="@android:color/black"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnClose"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Đóng"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="×"
+                    android:textColor="@color/app_muted"
+                    android:textSize="24sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/sourceFields"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/AccountLabel"
+                    android:labelFor="@+id/etSourceName"
+                    android:text="Tên ví / ngân hàng" />
+
+                <EditText
+                    android:id="@id/etSourceName"
+                    style="@style/AccountInput"
+                    android:inputType="textCapWords"
+                    android:imeOptions="actionNext" />
+
+                <TextView
+                    style="@style/AccountLabel"
+                    android:labelFor="@+id/etBalance"
+                    android:text="Số dư ban đầu (VND)" />
+
+                <EditText
+                    android:id="@id/etBalance"
+                    style="@style/AccountInput"
+                    android:inputType="number"
+                    android:hint="0"
+                    android:imeOptions="actionDone" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/passwordFields"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    style="@style/AccountLabel"
+                    android:labelFor="@+id/etOldPassword"
+                    android:text="Mật khẩu hiện tại" />
+
+                <EditText
+                    android:id="@id/etOldPassword"
+                    style="@style/AccountInput"
+                    android:inputType="textPassword"
+                    android:autofillHints="password"
+                    android:imeOptions="actionNext" />
+
+                <TextView
+                    style="@style/AccountLabel"
+                    android:labelFor="@+id/etNewPassword"
+                    android:text="Mật khẩu mới (≥ 6 ký tự)" />
+
+                <EditText
+                    android:id="@id/etNewPassword"
+                    style="@style/AccountInput"
+                    android:inputType="textPassword"
+                    android:autofillHints="newPassword"
+                    android:imeOptions="actionNext" />
+
+                <TextView
+                    style="@style/AccountLabel"
+                    android:labelFor="@+id/etConfirmPassword"
+                    android:text="Xác nhận mật khẩu mới" />
+
+                <EditText
+                    android:id="@id/etConfirmPassword"
+                    style="@style/AccountInput"
+                    android:inputType="textPassword"
+                    android:autofillHints="newPassword"
+                    android:imeOptions="actionDone" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSave"
+                style="@style/AccountButton"
+                android:text="@string/save_source" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <include layout="@layout/account_banner" />
+</FrameLayout>
