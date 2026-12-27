@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recovery_email">Bước 1: Nhập email đã đăng ký để nhận mã OTP</string>
+    <string name="recovery_otp">Bước 2: Nhập mã OTP 6 số hiển thị trên thông báo</string>
+    <string name="recovery_password">Bước 3: Đặt mật khẩu mới cho tài khoản</string>
+    <string name="recovery_otp_banner">Mã OTP giả lập của bạn là: %1$s</string>
+</resources>

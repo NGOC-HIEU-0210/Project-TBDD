@@ -21,8 +21,7 @@ public class SessionManager {
     }
 
     public long getUserId() {
-//        return prefs.getLong(KEY_USER_ID, NO_USER);
-        return 1;
+        return prefs.getLong(KEY_USER_ID, NO_USER);
     }
 
     public boolean isLoggedIn() {

@@ -29,6 +29,11 @@ public final class ToastBanner {
     }
 
     public void show(String message, int type) {
+        showPersistent(message, type);
+        handler.postDelayed(hide, DURATION_MS);
+    }
+
+    public void showPersistent(String message, int type) {
         int colorRes;
         switch (type) {
             case OK:
@@ -54,7 +59,11 @@ public final class ToastBanner {
         view.setVisibility(View.VISIBLE);
 
         handler.removeCallbacks(hide);
-        handler.postDelayed(hide, DURATION_MS);
+    }
+
+    public void hide() {
+        handler.removeCallbacks(hide);
+        hide.run();
     }
 
 
