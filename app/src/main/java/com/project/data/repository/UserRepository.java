@@ -62,9 +62,9 @@ public class UserRepository extends BaseRepository {
                     for (Category cat : AppDatabase.defaultCategoriesFor(userId)) {
                         categoryDao.insert(cat);
                     }
-                    PaymentSource ps = AppDatabase.defaultPaymentSourceFor(userId);
-                    paymentSourceDao.insert(ps);
-                    paymentSourceDao.insert(new PaymentSource(userId, "Ngân hàng (VCB)", BigDecimal.ZERO));
+//                    PaymentSource ps = AppDatabase.defaultPaymentSourceFor(userId);
+//                    paymentSourceDao.insert(ps);
+//                    paymentSourceDao.insert(new PaymentSource(userId, "Ngân hàng (VCB)", BigDecimal.ZERO));
                 } catch (Exception ignored) {}
             }
             return userId;

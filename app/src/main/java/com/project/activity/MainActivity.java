@@ -22,8 +22,10 @@ import androidx.lifecycle.ViewModelProvider;
 import com.google.android.material.button.MaterialButton;
 import com.project.R;
 import com.project.fragment.AccountFragment;
+import com.project.fragment.BudgetFragment;
 import com.project.fragment.CategoryFragment;
 import com.project.fragment.PlaceholderFragment;
+import com.project.fragment.StatsFragment;
 import com.project.fragment.TransactionFragment;
 import com.project.utils.DemoDataSeeder;
 import com.project.utils.SessionManager;
@@ -83,7 +85,7 @@ public class MainActivity extends AppCompatActivity {
         // Nạp dữ liệu mẫu (chỉ lần đầu) rồi mới hiển thị màn hình để không bị rỗng
         final int startTab = savedInstanceState != null ? savedInstanceState.getInt(KEY_TAB, 0) : 0;
         if (savedInstanceState == null) {
-            DemoDataSeeder.seedIfNeeded(this, () -> selectTab(startTab));
+            selectTab(startTab);
         } else {
             currentTab = startTab;      // fragment đã được hệ thống khôi phục
             updateTabSelection();
@@ -108,6 +110,12 @@ public class MainActivity extends AppCompatActivity {
                 break;
             case 1:
                 fragment = new CategoryFragment();
+                break;
+            case 2:
+                fragment = new BudgetFragment();
+                break;
+            case 3:
+                fragment = new StatsFragment();
                 break;
             case 4:
                 fragment = new AccountFragment();
@@ -139,6 +147,7 @@ public class MainActivity extends AppCompatActivity {
             super.onCreate(savedInstanceState);
             EdgeToEdge.enable(this);
             setContentView(R.layout.activity_login);
+            DemoDataSeeder.seedIfNeeded(this); // tạo tài khoản demo nếu chưa có
             ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content), (v, insets) -> {
                 Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
                 v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
